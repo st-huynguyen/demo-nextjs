@@ -1,10 +1,28 @@
-import { countBy, filter, includes, max, map, toLower, trim } from "lodash";
+import {
+  countBy,
+  filter,
+  includes,
+  max,
+  map,
+  toLower,
+  trim,
+  trimEnd,
+} from "lodash";
 
 // DummyJSON fakes its writes: POST, PUT and DELETE answer as if they worked, but
 // nothing is stored. A todo created through the API answers with the same id every
 // time (total + 1) and is 404 on a later PUT or DELETE, so the app keeps created
 // todos in the browser only and flags them `local`.
-export const TODOS_API_URL = "https://dummyjson.com/todos";
+export const DEFAULT_TODOS_API_URL = "https://dummyjson.com/todos";
+
+// Set NEXT_PUBLIC_TODOS_API_URL in .env.local (see .env.example). The browser calls
+// the API too, so it needs the NEXT_PUBLIC_ prefix: `next build` inlines the value
+// into the client bundle, and changing it later needs a new build. Read it as
+// `process.env.NEXT_PUBLIC_…` in full, or Next.js does not inline it.
+export const TODOS_API_URL = trimEnd(
+  trim(process.env.NEXT_PUBLIC_TODOS_API_URL) || DEFAULT_TODOS_API_URL,
+  "/",
+);
 
 export type Todo = {
   id: number;

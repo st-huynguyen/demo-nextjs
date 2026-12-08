@@ -32,6 +32,30 @@ function mockFetch(body: unknown, status = 200) {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
+  vi.resetModules();
+});
+
+describe("TODOS_API_URL", () => {
+  // The URL is read once when the module loads, so each case imports it fresh.
+  async function loadUrl(value: string | undefined) {
+    vi.stubEnv("NEXT_PUBLIC_TODOS_API_URL", value);
+    vi.resetModules();
+    return (await import("../lib/todos")).TODOS_API_URL;
+  }
+
+  it("comes from NEXT_PUBLIC_TODOS_API_URL, without a trailing slash", async () => {
+    await expect(loadUrl(" https://api.example.test/todos/ ")).resolves.toBe(
+      "https://api.example.test/todos",
+    );
+  });
+
+  it("falls back to DummyJSON when the variable is unset or blank", async () => {
+    await expect(loadUrl(undefined)).resolves.toBe(
+      "https://dummyjson.com/todos",
+    );
+    await expect(loadUrl("   ")).resolves.toBe("https://dummyjson.com/todos");
+  });
 });
 
 describe("DummyJSON client", () => {
