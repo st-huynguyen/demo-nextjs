@@ -18,6 +18,18 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
+## Environment variables
+
+The variables are listed in [`.env.example`](.env.example). To change one, copy the file to `.env.local` (not committed) and edit it there:
+
+```bash
+cp .env.example .env.local
+```
+
+| Variable                    | Default                       | Purpose                                                                                                                                     |
+| --------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_TODOS_API_URL` | `https://dummyjson.com/todos` | Base URL of the todos API. It is inlined into the browser bundle by `next build`, so rebuild after changing it, and keep secrets out of it. |
+
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
 ## Learn More
